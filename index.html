@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pauta de Mantención Preventiva - LUAGHER SpA</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#dc2626">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-logo">
+            <div class="logo-placeholder">
+                <span class="logo-red">LUAGHER</span> <span class="logo-dark">SpA</span>
+            </div>
+            <span class="doc-code">RP.013-6 | V8 29/10/2021</span>
+        </div>
+        <h1>PAUTA DE MANTENCIÓN PREVENTIVA O INSPECTIVA</h1>
+        <div class="sync-status" id="sync-indicator">
+            <span class="indicator-dot"></span> <span id="sync-text">Modo Offline Listo</span>
+        </div>
+    </header>
+
+    <nav class="tab-navigation">
+        <button class="tab-btn active" data-tab="tab-cabecera">Cabecera</button>
+        <button class="tab-btn" data-tab="tab-electrico">Eléctrico</button>
+        <button class="tab-btn" data-tab="tab-mecanico">Mecánico</button>
+        <button class="tab-btn" data-tab="tab-mediciones">Mediciones</button>
+        <button class="tab-btn" data-tab="tab-firmas">Firmas & Envío</button>
+    </nav>
+
+    <main class="app-content">
+        <form id="maintenance-form" onsubmit="event.preventDefault();">
+            <!-- TAB CABECERA -->
+            <section id="tab-cabecera" class="tab-pane active">
+                <div class="card">
+                    <h2 class="card-title">Datos del Servicio</h2>
+                    <div class="grid-form">
+                        <div class="input-group">
+                            <label for="opi">OPI N°</label>
+                            <input type="text" id="opi" name="opi" required placeholder="Ej: 1234">
+                        </div>
+                        <div class="input-group">
+                            <label for="informe">Informe N°</label>
+                            <input type="text" id="informe" name="informe" required placeholder="Ej: 5678">
+                        </div>
+                        <div class="input-group">
+                            <label for="cliente">Cliente</label>
+                            <input type="text" id="cliente" name="cliente" required placeholder="Nombre del cliente">
+                        </div>
+                        <div class="input-group">
+                            <label for="fecha">Fecha</label>
+                            <input type="date" id="fecha" name="fecha" required>
+                        </div>
+                        <div class="input-group full-width">
+                            <label for="tecnicos">Técnicos</label>
+                            <textarea id="tecnicos" name="tecnicos" rows="2" placeholder="Nombres de los técnicos asistentes"></textarea>
+                        </div>
+                        <div class="input-group">
+                            <label for="encargado">Encargado</label>
+                            <input type="text" id="encargado" name="encargado" placeholder="Persona encargada">
+                        </div>
+                        <div class="input-group">
+                            <label for="tipo_mantencion">Tipo de Mantención</label>
+                            <div class="radio-toggle">
+                                <label><input type="radio" name="tipo_mantencion" value="Inspectiva" checked> Inspectiva</label>
+                                <label><input type="radio" name="tipo_mantencion" value="Preventiva"> Preventiva</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 class="card-title">Datos del Equipo (Puente Grúa)</h2>
+                    <div class="grid-form">
+                        <div class="input-group">
+                            <label for="equipo">Equipo</label>
+                            <input type="text" id="equipo" name="equipo" placeholder="Ej: Puente Grúa 01">
+                        </div>
+                        <div class="input-group">
+                            <label for="serie">Serie N°</label>
+                            <input type="text" id="serie" name="serie" placeholder="Número de serie">
+                        </div>
+                        <div class="input-group">
+                            <label for="marca">Marca</label>
+                            <input type="text" id="marca" name="marca" placeholder="Marca del equipo">
+                        </div>
+                        <div class="input-group">
+                            <label for="capacidad">Capacidad</label>
+                            <input type="text" id="capacidad" name="capacidad" placeholder="Ej: 10 Ton">
+                        </div>
+                        <div class="input-group">
+                            <label for="clasificacion">Clasificación</label>
+                            <input type="text" id="clasificacion" name="clasificacion" placeholder="Ej: FEM 2M">
+                        </div>
+                        <div class="input-group">
+                            <label for="area">Área</label>
+                            <input type="text" id="area" name="area" placeholder="Área de operación">
+                        </div>
+                        <div class="input-group">
+                            <label for="nombre_electrico">Nombre Eléctrico(s)</label>
+                            <input type="text" id="nombre_electrico" name="nombre_electrico" placeholder="Nombres eléctricos asignados">
+                        </div>
+                        <div class="input-group">
+                            <label for="total_hh">Total HH</label>
+                            <input type="number" id="total_hh" name="total_hh" step="0.5" placeholder="Horas hombre totales">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB ELÉCTRICO -->
+            <section id="tab-electrico" class="tab-pane">
+                <div class="section-banner">
+                    <h2>ACTIVIDADES DE MANTENCIÓN ELÉCTRICA</h2>
+                    <p class="legend">Seleccione: <strong>B</strong> (Bueno) | <strong>C</strong> (Regular/Cambiar) | <strong>M</strong> (Malo) | <strong>R</strong> (Reemplazado)</p>
+                </div>
+                <div id="electrical-items-container"></div>
+            </section>
+
+            <!-- TAB MECÁNICO -->
+            <section id="tab-mecanico" class="tab-pane">
+                <div class="section-banner">
+                    <h2>ACTIVIDADES DE MANTENCIÓN MECÁNICA</h2>
+                    <p class="legend">Seleccione: <strong>B</strong> (Bueno) | <strong>C</strong> (Regular/Cambiar) | <strong>M</strong> (Malo) | <strong>R</strong> (Reemplazado)</p>
+                </div>
+                <div id="mechanical-items-container"></div>
+            </section>
+
+            <!-- TAB MEDICIONES -->
+            <section id="tab-mediciones" class="tab-pane">
+                <div class="card">
+                    <h2 class="card-title">Mediciones de Ruedas (mm)</h2>
+                    <p class="card-subtitle">Complete las dimensiones de rueda motriz y conducida</p>
+                    
+                    <div class="wheels-container">
+                        <div class="wheel-group">
+                            <h3>Rueda Motriz Lado A</h3>
+                            <div class="grid-form">
+                                <div class="input-group"><label>A</label><input type="number" name="wheel_m_a_A" step="0.01"></div>
+                                <div class="input-group"><label>B</label><input type="number" name="wheel_m_a_B" step="0.01"></div>
+                                <div class="input-group"><label>Int</label><input type="number" name="wheel_m_a_Int" step="0.01"></div>
+                                <div class="input-group"><label>Ext</label><input type="number" name="wheel_m_a_Ext" step="0.01"></div>
+                                <div class="input-group"><label>d int</label><input type="number" name="wheel_m_a_d_int" step="0.01"></div>
+                                <div class="input-group"><label>d ext</label><input type="number" name="wheel_m_a_d_ext" step="0.01"></div>
+                            </div>
+                        </div>
+
+                        <div class="wheel-group">
+                            <h3>Rueda Conducida Lado A</h3>
+                            <div class="grid-form">
+                                <div class="input-group"><label>A</label><input type="number" name="wheel_c_a_A" step="0.01"></div>
+                                <div class="input-group"><label>B</label><input type="number" name="wheel_c_a_B" step="0.01"></div>
+                                <div class="input-group"><label>Int</label><input type="number" name="wheel_c_a_Int" step="0.01"></div>
+                                <div class="input-group"><label>Ext</label><input type="number" name="wheel_c_a_Ext" step="0.01"></div>
+                                <div class="input-group"><label>d int</label><input type="number" name="wheel_c_a_d_int" step="0.01"></div>
+                                <div class="input-group"><label>d ext</label><input type="number" name="wheel_c_a_d_ext" step="0.01"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 class="card-title">Cables de Acero & Criterios</h2>
+                    <div class="steel-cables-info">
+                        <h4>Reducción Máxima de Diámetro de Cable de Acero (Referencia)</h4>
+                        <ul>
+                            <li>Hasta 5/16" (8 mm) ➔ Red. Máx: 0,4 mm (1/64")</li>
+                            <li>De 5/16" a 1/2" (13 mm) ➔ Red. Máx: 0,8 mm (1/32")</li>
+                            <li>De 1/2" a 3/4" (19 mm) ➔ Red. Máx: 1,2 mm (1/64")</li>
+                            <li>De 3/4" a 1 1/8" ➔ Red. Máx: 1.6 mm (1/16")</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB FIRMAS & ENVÍO -->
+            <section id="tab-firmas" class="tab-pane">
+                <div class="card">
+                    <h2 class="card-title">Observaciones Especiales y Recomendaciones</h2>
+                    <textarea id="observaciones_especiales" name="observaciones_especiales" rows="5" placeholder="Indique observaciones especiales o recomendaciones del servicio..."></textarea>
+                </div>
+
+                <div class="grid-signatures">
+                    <div class="card signature-card">
+                        <h2 class="card-title">Firma del Cliente</h2>
+                        <div class="canvas-container">
+                            <canvas id="canvas-cliente"></canvas>
+                        </div>
+                        <div class="signature-actions">
+                            <input type="text" id="nombre_cliente" placeholder="Nombre y Cargo del Cliente">
+                            <button type="button" class="btn btn-secondary" onclick="clearSignature('canvas-cliente')">Limpiar Firma</button>
+                        </div>
+                    </div>
+
+                    <div class="card signature-card">
+                        <h2 class="card-title">Firma Luagher (Técnico)</h2>
+                        <div class="canvas-container">
+                            <canvas id="canvas-tecnico"></canvas>
+                        </div>
+                        <div class="signature-actions">
+                            <input type="text" id="nombre_tecnico" placeholder="Nombre y Cargo Técnico">
+                            <button type="button" class="btn btn-secondary" onclick="clearSignature('canvas-tecnico')">Limpiar Firma</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="submit-section">
+                    <button type="button" id="btn-save-local" class="btn btn-primary-outline">Guardar Progreso Local</button>
+                    <button type="button" id="btn-submit-report" class="btn btn-primary">Guardar y Sincronizar con Google Drive</button>
+                </div>
+            </section>
+        </form>
+    </main>
+
+    <footer class="app-footer">
+        <p>&copy; 2026 LUAGHER SpA. Todos los derechos reservados. Aplicación Oficial de Servicio.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
